@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>CAMEX - CỔNG THÔNG TIN NHÂN SỰ</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f4c81">
+<meta name="description" content="Tra cứu phiếu lương, đăng ký nghỉ phép, đánh giá thưởng Tết – Công ty TNHH Camex Việt Nam">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Nhân sự Camex">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<script>
+/* =====================================================================
+   CHỖ DUY NHẤT CẦN SỬA: dán link /exec của app "Tra cứu phiếu lương"
+   vào giữa hai dấu nháy đơn ở dòng dưới đây (giữ nguyên dấu nháy).
+   ===================================================================== */
+var LINK_APP = 'https://script.google.com/macros/s/AKfycbx2Mmkmvpx1idXueG5c98y38kz-Yesn70q2rlf9JnfTnLUYJWOzYgvqfPzOBXWM-B8VwQ/exec';
+</script>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#f3f6fa;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:#14283c;-webkit-text-size-adjust:100%}
+.hide{display:none!important}
+/* ---------- Màn hình app (đã cài) ---------- */
+#app{position:fixed;inset:0;display:flex;flex-direction:column;background:#fff}
+#bar{flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:6px 10px;padding-top:calc(6px + env(safe-area-inset-top));background:#0f4c81;color:#fff}
+#bar img{width:30px;height:30px;border-radius:7px;background:#fff}
+#bar .t{flex:1;line-height:1.15}
+#bar .t b{display:block;font-size:16px}
+#bar .t small{font-size:11.5px;color:#cfe0f1}
+#bar button{border:0;background:rgba(255,255,255,.16);color:#fff;font-size:18px;width:38px;height:34px;border-radius:8px;cursor:pointer}
+#bar button:active{background:rgba(255,255,255,.32)}
+#khung{flex:1;position:relative;padding-bottom:env(safe-area-inset-bottom);background:#fff}
+#khung iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
+#cho{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#fff;text-align:center;padding:24px}
+#cho img{width:96px;height:96px}
+#cho p{margin:0;font-size:15px;color:#4a5a6a}
+.xoay{width:34px;height:34px;border:4px solid #d7e5f3;border-top-color:#0f4c81;border-radius:50%;animation:x 0.9s linear infinite}
+@keyframes x{to{transform:rotate(360deg)}}
+.nut{display:inline-block;border:0;border-radius:10px;padding:12px 20px;font-size:16px;font-weight:700;background:#0f4c81;color:#fff;text-decoration:none;cursor:pointer}
+.nut.phu{background:#e7eef6;color:#0f4c81}
+/* ---------- Trang hướng dẫn cài (mở bằng trình duyệt) ---------- */
+#cai{max-width:520px;margin:0 auto;padding:20px 16px 40px;padding-top:calc(20px + env(safe-area-inset-top))}
+.dau{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.dau img{width:72px;height:72px;border-radius:16px;box-shadow:0 2px 8px rgba(15,76,129,.18);background:#fff}
+.dau h1{margin:0;font-size:22px;color:#0b3a63;font-family:Georgia,"Times New Roman",serif}
+.dau p{margin:3px 0 0;color:#4a5a6a;font-size:14px}
+.the{background:#fff;border:1px solid #c9d6e3;border-radius:14px;padding:16px;margin-bottom:14px}
+.the h2{margin:0 0 10px;font-size:17px;color:#0b3a63}
+.the ol{margin:0;padding-left:22px}
+.the li{margin:7px 0;font-size:15.5px;line-height:1.45}
+.ky{display:inline-block;min-width:26px;padding:1px 7px;border:1px solid #9fb6cc;border-radius:6px;background:#f1f6fb;font-weight:700;text-align:center}
+.canh{background:#fff8e6;border-color:#f0d48a}
+.lon{width:100%;font-size:18px;padding:15px}
+.ghi{font-size:13px;color:#5d6b7a;text-align:center;margin-top:10px}
+</style>
+</head>
+<body>
+
+<!-- ===== Màn hình app ===== -->
+<div id="app" class="hide">
+  <div id="bar">
+    <img src="icon-192.png" alt="">
+    <div class="t"><b>CAMEX</b><small>Cổng thông tin nhân sự</small></div>
+    <button type="button" id="btnTai" title="Tải lại" aria-label="Tải lại">⟳</button>
+  </div>
+  <div id="khung">
+    <div id="cho">
+      <img src="icon-192.png" alt="Camex">
+      <div class="xoay" id="choXoay"></div>
+      <p id="choChu">Đang mở…</p>
+      <div id="choNut" class="hide" style="display:flex;flex-direction:column;gap:10px">
+        <button type="button" class="nut" id="btnThuLai">Thử lại</button>
+        <a class="nut phu" id="btnTrinhDuyet" target="_blank" rel="noopener">Mở bằng trình duyệt</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Trang hướng dẫn cài (khi mở bằng trình duyệt) ===== -->
+<div id="cai" class="hide">
+  <div class="dau">
+    <img src="icon-192.png" alt="Camex">
+    <div><h1>CAMEX - CỔNG THÔNG TIN NHÂN SỰ</h1><p>Phiếu lương · Nghỉ phép · Thưởng Tết</p></div>
+  </div>
+
+  <div class="the canh hide" id="kZalo">
+    <h2>⚠️ Bạn đang mở trong Zalo / Facebook</h2>
+    <ol>
+      <li>Bấm nút <span class="ky">⋯</span> hoặc <span class="ky">⋮</span> ở góc trên bên phải.</li>
+      <li>Chọn <b>Mở bằng trình duyệt</b> (Chrome hoặc Safari).</li>
+      <li>Sau đó làm theo hướng dẫn cài hiện ra.</li>
+    </ol>
+  </div>
+
+  <div class="the hide" id="kAndroid">
+    <h2>📱 Cài trên điện thoại Android</h2>
+    <button type="button" class="nut lon hide" id="btnCai">⬇️ Cài app CAMEX</button>
+    <ol id="aTay">
+      <li>Mở trang này bằng <b>Chrome</b>.</li>
+      <li>Bấm nút <span class="ky">⋮</span> ở góc trên bên phải.</li>
+      <li>Chọn <b>Cài đặt ứng dụng</b> (hoặc <b>Thêm vào màn hình chính</b>) → bấm <b>Cài đặt</b>.</li>
+      <li>Ra màn hình chính, bấm vào biểu tượng <b>Nhân sự Camex</b>.</li>
+    </ol>
+  </div>
+
+  <div class="the hide" id="kIphone">
+    <h2>🍎 Cài trên iPhone</h2>
+    <ol>
+      <li>Mở trang này bằng <b>Safari</b> (la bàn xanh).</li>
+      <li>Bấm nút <b>Chia sẻ</b> <span class="ky">⬆︎</span> (ô vuông có mũi tên đi lên, ở dưới cùng hoặc trên cùng).</li>
+      <li>Kéo xuống, chọn <b>Thêm vào MH chính</b> (Add to Home Screen).</li>
+      <li>Bấm <b>Thêm</b> ở góc trên bên phải.</li>
+      <li>Ra màn hình chính, bấm vào biểu tượng <b>Nhân sự Camex</b>.</li>
+    </ol>
+  </div>
+
+  <div class="the hide" id="kMay">
+    <h2>💻 Bạn đang dùng máy tính</h2>
+    <ol>
+      <li>Mở trang này trên <b>điện thoại</b> để cài app.</li>
+      <li>Hoặc bấm <b>Dùng ngay</b> bên dưới để dùng trên máy tính.</li>
+    </ol>
+  </div>
+
+  <button type="button" class="nut phu lon" id="btnDungNgay">Dùng ngay, không cài</button>
+  <p class="ghi">Đăng nhập bằng mã nhân viên và mã PIN phiếu lương như bình thường.<br>Công ty TNHH Camex Việt Nam – Phòng Nhân sự</p>
+</div>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var ua=navigator.userAgent||'';
+  var laIphone=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  var laAndroid=/Android/i.test(ua);
+  var trongZalo=/Zalo|FBAN|FBAV|FB_IAB|Instagram|Messenger|Line\//i.test(ua);
+  var daCai=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||window.navigator.standalone===true||location.search.indexOf('nguon=app')>=0;
+  var coLink=/^https:\/\/script\.google\.com\//.test(LINK_APP);
+  var linkKhung=coLink?LINK_APP+(LINK_APP.indexOf('?')<0?'?':'&')+'pwa=1':'';
+  if(coLink) $('btnTrinhDuyet').href=LINK_APP;
+
+  /* ----- Màn hình app ----- */
+  var ifr=null,hen=null;
+  function baoLoi(chu){
+    $('choXoay').classList.add('hide');$('choChu').textContent=chu;
+    $('choNut').classList.remove('hide');$('cho').classList.remove('hide');
+  }
+  function moApp(){
+    $('cai').classList.add('hide');$('app').classList.remove('hide');
+    if(!coLink){ baoLoi('Phòng Nhân sự chưa dán link app vào tệp index.html.'); $('btnThuLai').classList.add('hide'); return; }
+    if(!navigator.onLine){ baoLoi('Điện thoại đang mất mạng. Bật Wi-Fi hoặc 4G rồi bấm Thử lại.'); return; }
+    $('cho').classList.remove('hide');$('choXoay').classList.remove('hide');
+    $('choChu').textContent='Đang mở…';$('choNut').classList.add('hide');
+    if(ifr) ifr.remove();
+    ifr=document.createElement('iframe');
+    ifr.title='Camex';
+    ifr.setAttribute('allow','clipboard-write');
+    ifr.addEventListener('load',function(){ clearTimeout(hen); setTimeout(function(){ $('cho').classList.add('hide'); },300); });
+    ifr.src=linkKhung;
+    $('khung').insertBefore(ifr,$('cho'));
+    clearTimeout(hen);
+    hen=setTimeout(function(){ baoLoi('Mạng chậm, chưa mở được. Bấm Thử lại.'); },25000);
+  }
+  $('btnTai').addEventListener('click',moApp);
+  $('btnThuLai').addEventListener('click',moApp);
+  window.addEventListener('online',function(){ if(!$('app').classList.contains('hide')&&!$('choNut').classList.contains('hide')) moApp(); });
+
+  /* ----- Trang hướng dẫn cài ----- */
+  function moHuongDan(){
+    $('cai').classList.remove('hide');
+    if(trongZalo) $('kZalo').classList.remove('hide');
+    if(laIphone) $('kIphone').classList.remove('hide');
+    else if(laAndroid) $('kAndroid').classList.remove('hide');
+    else $('kMay').classList.remove('hide');
+  }
+  var loiMoiCai=null;
+  window.addEventListener('beforeinstallprompt',function(e){
+    e.preventDefault(); loiMoiCai=e; $('btnCai').classList.remove('hide');
+  });
+  $('btnCai').addEventListener('click',function(){
+    if(!loiMoiCai) return; loiMoiCai.prompt();
+    loiMoiCai.userChoice.then(function(){ loiMoiCai=null; $('btnCai').classList.add('hide'); });
+  });
+  window.addEventListener('appinstalled',function(){ $('btnCai').classList.add('hide'); });
+  $('btnDungNgay').addEventListener('click',moApp);
+
+  if(daCai) moApp(); else moHuongDan();
+
+  if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js').catch(function(){}); }
+})();
+</script>
+</body>
+</html>

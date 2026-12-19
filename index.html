@@ -165,6 +165,14 @@ html,body{margin:0;height:100%;background:#f3f6fa;font-family:-apple-system,Blin
     hen=setTimeout(function(){ baoLoi('Mạng chậm, chưa mở được. Bấm Thử lại.'); },25000);
   }
   $('btnTai').addEventListener('click',moApp);
+  /* Mở mục Nghỉ phép / Thưởng Tết: trang phiếu lương gửi link lên đây, app mở trong cửa sổ riêng */
+  window.addEventListener('message',function(e){
+    var d=e.data; if(!d||typeof d!=='object'||typeof d.camexMo!=='string') return;
+    if(!/^https:\/\/[a-z0-9-]+(\.[a-z0-9-]+)*\.(googleusercontent\.com|google\.com)$/i.test(e.origin)) return;
+    var u=d.camexMo; if(!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_\-]+\/(exec|dev)(\?|$)/.test(u)) return;
+    var w=null; try{ w=window.open(u,'_blank'); }catch(err){}
+    if(!w) location.href=u;
+  });
   $('btnThuLai').addEventListener('click',moApp);
   window.addEventListener('online',function(){ if(!$('app').classList.contains('hide')&&!$('choNut').classList.contains('hide')) moApp(); });
 

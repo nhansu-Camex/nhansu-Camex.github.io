@@ -1,7 +1,7 @@
 /* Bộ nhớ đệm cho phần vỏ app Camex. Dữ liệu lương KHÔNG đi qua đây:
    mọi trang của Google (phiếu lương, nghỉ phép, thưởng Tết) luôn lấy trực tiếp từ mạng.
    Khi sửa index.html, tăng số phiên bản dưới đây (v1 → v2…) để điện thoại nhận bản mới. */
-var PHIEN_BAN = 'camex-v4';
+var PHIEN_BAN = 'camex-v5';
 var TEP = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png',
            './icon-maskable-512.png', './apple-touch-icon.png', './favicon.png'];
 self.addEventListener('install', function (e) {
